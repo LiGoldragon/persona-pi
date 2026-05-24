@@ -1,0 +1,38 @@
+{}
+
+[
+  (Session [Open Close Status])
+  (Agent [Prompt Tool])
+  (Extension [Register Call])
+]
+
+[
+  (Configure [Model Provider])
+]
+
+[]
+
+{
+  Session [(Open Open) (Close Close) (Status Status)]
+  Agent [(Prompt Prompt) (Tool Tool)]
+  Extension [(Register Register) (Call Call)]
+  Configure [(Model Model) (Provider Provider)]
+  Open (Text)
+  Close (Identifier)
+  Prompt (Text)
+  Tool (Text)
+  Register (Text)
+  Call (Text)
+  Model (Text)
+  Provider (Text)
+  Status (Text)
+  Text (String)
+  Identifier (u64)
+  Name (String)
+  Path (String)
+}
+
+[
+  (Version 0 1)
+  (Status Concept)
+]
