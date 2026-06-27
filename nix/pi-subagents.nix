@@ -18,6 +18,7 @@ pkgs.stdenvNoCC.mkDerivation {
     packageRoot=$out/share/pi-packages/pi-subagents
     mkdir -p "$packageRoot"
     tar -xzf ${piSubagents} -C "$packageRoot" --strip-components=1
+    patch -d "$packageRoot" -p1 < ${../patches/pi-subagents-agent-chain-clarify-opt-in.patch}
 
     runHook postInstall
   '';

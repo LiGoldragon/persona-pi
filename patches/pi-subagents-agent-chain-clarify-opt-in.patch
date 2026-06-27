@@ -1,0 +1,26 @@
+diff --git a/src/extension/schemas.ts b/src/extension/schemas.ts
+index 20f446d..3e57161 100644
+--- a/src/extension/schemas.ts
++++ b/src/extension/schemas.ts
+@@ -152,7 +152,7 @@ export const SubagentParams = Type.Object({
+ 		Type.String({ description: "Directory to store session logs (default: temp; enables sessions even if share=false)" }),
+ 	),
+ 	// Clarification TUI
+-	clarify: Type.Optional(Type.Boolean({ description: "Show TUI to preview/edit before execution. Explicit clarify: true keeps the run foreground for the clarify UI; omitted clarify can still run in the background when async: true is set." })),
++	clarify: Type.Optional(Type.Boolean({ description: "Set true only when human preview/edit confirmation is needed before execution. Omitted or false runs directly, so agent-started automation does not wait for manual UI approval." })),
+ 	control: Type.Optional(ControlOverrides),
+ 	// Solo agent overrides
+ 	output: Type.Optional(Type.Unsafe({
+diff --git a/src/runs/foreground/chain-execution.ts b/src/runs/foreground/chain-execution.ts
+index 3419cce..97c38a5 100644
+--- a/src/runs/foreground/chain-execution.ts
++++ b/src/runs/foreground/chain-execution.ts
+@@ -397,7 +397,7 @@ export async function executeChain(params: ChainExecutionParams): Promise<ChainEx
+ 	const chainDir = createChainDir(runId, chainDirBase);
+ 	const hasParallelSteps = chainSteps.some(isParallelStep);
+ 	let templates: ResolvedTemplates = resolveChainTemplates(chainSteps);
+-	const shouldClarify = clarify !== false && ctx.hasUI && !hasParallelSteps;
++	const shouldClarify = clarify === true && ctx.hasUI && !hasParallelSteps;
+ 	let tuiBehaviorOverrides: (BehaviorOverride | undefined)[] | undefined;
+ 	const availableModels: ModelInfo[] = ctx.modelRegistry.getAvailable().map(toModelInfo);
+ 	const availableSkills = discoverAvailableSkills(cwd ?? ctx.cwd);
